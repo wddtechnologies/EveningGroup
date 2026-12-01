@@ -1,0 +1,509 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #F4F6F9;
+  color: #1E293B;
+  line-height: 1.5;
+}
+
+/* Navigation Bar */
+.topNavbar {
+  background-color: #0F172A;
+  color: #FFFFFF;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 3px solid #2563EB;
+}
+
+.brandLogo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.brandAccent {
+  color: #38BDF8;
+}
+
+.navLinksGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.navLink {
+  color: #CBD5E1;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+}
+
+.navLink:hover,
+.navLinkActive {
+  color: #FFFFFF;
+  background-color: #1E293B;
+}
+
+.userStatusPill {
+  background-color: #1E293B;
+  color: #38BDF8;
+  border: 1px solid #334155;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Buttons */
+.primaryButton {
+  background-color: #2563EB;
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton:hover {
+  background-color: #1D4ED8;
+}
+
+.secondaryButton {
+  background-color: #E2E8F0;
+  color: #1E293B;
+  border: 1px solid #CBD5E1;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondaryButton:hover {
+  background-color: #CBD5E1;
+}
+
+.outlineDangerButton {
+  background-color: transparent;
+  color: #F87171;
+  border: 1px solid #F87171;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.outlineDangerButton:hover {
+  background-color: #7F1D1D;
+  color: #FFFFFF;
+}
+
+/* Main Container */
+.pageContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Landing Hero & Auth Grid */
+.landingGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+@media (max-width: 860px) {
+  .landingGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heroCard {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 2.5rem;
+}
+
+.heroTagline {
+  display: inline-block;
+  background-color: #DBEAFE;
+  color: #1E40AF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.heroTitle {
+  font-size: 2.35rem;
+  line-height: 1.15;
+  color: #0F172A;
+  margin-bottom: 1rem;
+}
+
+.heroDescription {
+  font-size: 1.05rem;
+  color: #475569;
+  margin-bottom: 1.75rem;
+}
+
+.featureList {
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.featureListItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.featureDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #0D9488;
+  flex-shrink: 0;
+}
+
+.demoLoginBox {
+  background-color: #F8FAFC;
+  border: 1px dashed #94A3B8;
+  border-radius: 10px;
+  padding: 1.15rem;
+}
+
+.demoLoginTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 0.65rem;
+  text-transform: uppercase;
+}
+
+.demoButtonsRow {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Auth Card */
+.authCard {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 2rem;
+}
+
+.authTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #F1F5F9;
+  padding: 0.3rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.authTabButton {
+  background-color: transparent;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #64748B;
+  cursor: pointer;
+}
+
+.authTabButtonActive {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #E2E8F0;
+}
+
+.formGroup {
+  margin-bottom: 1.1rem;
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+.formInput,
+.formTextarea,
+.formSelect {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #0F172A;
+  background-color: #FFFFFF;
+}
+
+.formInput:focus,
+.formTextarea:focus,
+.formSelect:focus {
+  outline: none;
+  border-color: #2563EB;
+}
+
+.fullWidthButton {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.feedbackBanner {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.feedbackError {
+  background-color: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+}
+
+.feedbackSuccess {
+  background-color: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
+}
+
+.hiddenElement {
+  display: none;
+}
+
+/* Browse & Filter Controls */
+.browseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pageHeading {
+  font-size: 1.9rem;
+  color: #0F172A;
+}
+
+.pageSubheading {
+  color: #475569;
+  font-size: 1rem;
+}
+
+.filterControlPanel {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.searchAndTypeRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 680px) {
+  .searchAndTypeRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.typeToggleGroup {
+  display: flex;
+  gap: 0.4rem;
+  background-color: #F1F5F9;
+  padding: 0.3rem;
+  border-radius: 8px;
+}
+
+.typeToggleButton {
+  border: none;
+  background-color: transparent;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+}
+
+.typeToggleButtonActive {
+  background-color: #0F172A;
+  color: #FFFFFF;
+}
+
+.categoryPillsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.categoryPill {
+  background-color: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.categoryPill:hover {
+  background-color: #E2E8F0;
+}
+
+.categoryPillActive {
+  background-color: #2563EB;
+  color: #FFFFFF;
+  border-color: #2563EB;
+}
+
+/* Skills Grid & Cards */
+.resultsSummaryBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.skillCard {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.skillCardTopBadges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.listingTypeBadgeOffer {
+  background-color: #CCFBF1;
+  color: #115E59;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+.listingTypeBadgeRequest {
+  background-color: #FEF3C7;
+  color: #92400E;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+.categoryBadge {
+  background-color: #EEF2FF;
+  color: #3730A3;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.skillCardTitle {
+  font-size: 1.15rem;
+  color: #0F172A;
+  margin-bottom: 0.35rem;
+}
+
+.skillTopicLine {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #2563EB;
+  margin-bottom: 0.5rem;
+}
+
+.skillDescription {
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+.skillCardFooter {
+  border-top: 1px solid #F1F5F9;
+  padding-top: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: #64748B;
+}
+
+.emptyStateCard {
+  background-color: #FFFFFF;
+  border: 1px dashed #CBD5E1;
+  border-radius: 12px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #475569;
+}
+/* Dashboard and skill editor */
+.dashboardStats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0; }
+.dashboardStats strong { display:block; font-size:2rem; margin-top:10px; }
+.dashboardActions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px; }
+.dashboardActions a, .browseHeader a { text-decoration:none; }
+.skillEditor { max-width:680px; margin:24px auto; }
+@media(max-width:600px) { .dashboardStats { grid-template-columns:1fr; } }

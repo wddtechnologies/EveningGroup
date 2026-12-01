@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skillzville | Peer-to-Peer Skill Swap</title>
+  <link rel="stylesheet" href="./styles/skillzvilleMain.css" />
+</head>
+<body>
+  <header class="topNavbar">
+    <a href="./index.html" class="brandLogo">Skillz<span class="brandAccent">ville</span></a>
+    <nav class="navLinksGroup">
+      <a href="./index.html" class="navLink navLinkActive">Home</a>
+      <a href="./browse.html" class="navLink">Browse Skills</a>
+      <a href="./postSkill.html" class="navLink">Post a Skill</a>
+      <a href="./dashboard.html" class="navLink">My Dashboard</a>
+      <span id="navUserBadge" class="userStatusPill hiddenElement"></span>
+      <button id="navLogoutButton" type="button" class="outlineDangerButton hiddenElement">Log Out</button>
+    </nav>
+  </header>
+
+  <main class="pageContainer">
+    <section class="landingGrid">
+      <!-- Left Column: Value Proposition & Quick Demo Access -->
+      <div class="heroCard">
+        <span class="heroTagline">Community Skill Exchange</span>
+        <h1 class="heroTitle">Trade what you know for what you want to learn.</h1>
+        <p class="heroDescription">
+          Skillzville connects learners, builders, and creators to swap practical skills—from TypeScript and Figma critiques to music production and conversational languages.
+        </p>
+
+        <ul class="featureList">
+          <li class="featureListItem">
+            <span class="featureDot"></span>
+            <span>Browse verified skill offers and learning requests across 7 categories</span>
+          </li>
+          <li class="featureListItem">
+            <span class="featureDot"></span>
+            <span>Post skills you can teach or topics you need a mentor for</span>
+          </li>
+          <li class="featureListItem">
+            <span class="featureDot"></span>
+            <span>Manage your active offers and learning goals from your personal dashboard</span>
+          </li>
+        </ul>
+
+        <div class="demoLoginBox">
+          <p class="demoLoginTitle">Quick 1-Click Team Demo Login</p>
+          <div class="demoButtonsRow">
+            <button type="button" class="secondaryButton demoLoginButton" data-email="stephanie.otteson@triosstudent.com">
+              Login as Stephanie
+            </button>
+            <button type="button" class="secondaryButton demoLoginButton" data-email="sheilamae.dalisayduremdes@triosstudent.com">
+              Login as Sheilamae
+            </button>
+            <button type="button" class="secondaryButton demoLoginButton" data-email="louise.rennick@triosstudent.com">
+              Login as Louise
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Login & Registration Card -->
+      <div class="authCard">
+        <div id="loggedInSummaryPanel" class="hiddenElement">
+          <h2 class="skillCardTitle">You are signed in!</h2>
+          <p id="loggedInWelcomeText" class="heroDescription"></p>
+          <div class="demoButtonsRow">
+            <a href="./browse.html" class="primaryButton" style="text-decoration: none;">Explore Skill Directory</a>
+            <a href="./dashboard.html" class="secondaryButton" style="text-decoration: none;">Open My Dashboard</a>
+          </div>
+        </div>
+
+        <div id="authFormsWrapper">
+          <div class="authTabs">
+            <button id="showLoginTabButton" type="button" class="authTabButton authTabButtonActive">Sign In</button>
+            <button id="showRegisterTabButton" type="button" class="authTabButton">Create Account</button>
+          </div>
+
+          <div id="authFeedbackBanner" class="feedbackBanner hiddenElement" role="alert"></div>
+
+          <!-- Login Form -->
+          <form id="loginForm">
+            <div class="formGroup">
+              <label for="loginEmailInput" class="formLabel">Email Address</label>
+              <input
+                id="loginEmailInput"
+                type="email"
+                class="formInput"
+                placeholder="stephanie.otteson@triosstudent.com"
+                required
+              />
+            </div>
+            <div class="formGroup">
+              <label for="loginPasswordInput" class="formLabel">Password</label>
+              <input
+                id="loginPasswordInput"
+                type="password"
+                class="formInput"
+                placeholder="Enter password"
+                required
+              />
+            </div>
+            <button type="submit" class="primaryButton fullWidthButton">Sign In to Skillzville</button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="hiddenElement">
+            <div class="formGroup">
+              <label for="registerFullNameInput" class="formLabel">Full Name</label>
+              <input
+                id="registerFullNameInput"
+                type="text"
+                class="formInput"
+                placeholder="e.g. Jordan Taylor"
+                required
+              />
+            </div>
+            <div class="formGroup">
+              <label for="registerEmailInput" class="formLabel">Email Address</label>
+              <input
+                id="registerEmailInput"
+                type="email"
+                class="formInput"
+                placeholder="jordan@skillzville.edu"
+                required
+              />
+            </div>
+            <div class="formGroup">
+              <label for="registerPasswordInput" class="formLabel">Password</label>
+              <input
+                id="registerPasswordInput"
+                type="password"
+                class="formInput"
+                minlength="6"
+                placeholder="At least 6 characters"
+                required
+              />
+            </div>
+            <div class="formGroup">
+              <label for="registerBioInput" class="formLabel">Short Skill Bio (Optional)</label>
+              <textarea
+                id="registerBioInput"
+                class="formTextarea"
+                rows="2"
+                placeholder="What can you teach and what do you want to learn?"
+              ></textarea>
+            </div>
+            <button type="submit" class="primaryButton fullWidthButton">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./dist/pages/landingAuthPage.js"></script>
+</body>
+</html>

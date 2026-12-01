@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Dashboard | Skillzville</title><link rel="stylesheet" href="./styles/skillzvilleMain.css"></head><body><header class="topNavbar">
+    <a href="./index.html" class="brandLogo">Skillz<span class="brandAccent">ville</span></a>
+    <nav class="navLinksGroup">
+      <a href="./index.html" class="navLink">Home</a>
+      <a href="./browse.html" class="navLink">Browse Skills</a>
+      <a href="./postSkill.html" class="navLink">Post a Skill</a>
+      <a href="./dashboard.html" class="navLink navLinkActive">My Dashboard</a>
+      <span id="navUserBadge" class="userStatusPill hiddenElement"></span>
+      <button id="navLogoutButton" type="button" class="outlineDangerButton hiddenElement">Log Out</button>
+    </nav>
+  </header><main class="pageContainer"><section class="browseHeader"><div><h1 class="pageHeading" id="welcome">My Dashboard</h1><p class="pageSubheading">Manage your teaching offers and learning requests.</p></div><a class="primaryButton" href="./postSkill.html">+ Post a Skill</a></section><section class="dashboardStats"><div class="skillCard">My Skills<strong id="total">0</strong></div><div class="skillCard">Teaching<strong id="offers">0</strong></div><div class="skillCard">Learning<strong id="requests">0</strong></div></section><p id="feedback" role="status"></p><h2>My Skills</h2><section id="mySkills" class="skillsGrid"></section></main><script type="module" src="./dist/pages/dashboardPage.js"></script></body></html>

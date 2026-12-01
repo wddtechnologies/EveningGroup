@@ -9,7 +9,7 @@ The Skill-Swap application will be developed using Angular for the front end and
 
 - Stephanie Otteson
 - Sheilamae Dalisayduremdes
-- Louise Rennick 
+- Louise Rennick/Kate (Kate) Redman
 
 # Skill-Swap / Peer Learning App
 
@@ -136,15 +136,66 @@ The dashboard will use reusable Angular components, Reactive Forms and shared se
 
 ## Installation and Setup
 
-1. Clone the shared GitHub repository.
+1. Clone the shared GitHub repository from the `main` branch.
+
+   ```bash
+   git clone -b main YOUR_REPOSITORY_URL
+   ```
+
 2. Navigate to the project directory.
-3. Run `npm install`.
-4. Run `npm start` to launch Angular.
-5. Open a second terminal and run `npm run server` to launch JSON Server.
 
-Angular application: http://localhost:4200
+   ```bash
+   cd EveningGroup-Student1
+   ```
 
-JSON Server API: http://localhost:3000
+3. Ensure you are on the `main` branch.
+
+   ```bash
+   git switch main
+   ```
+
+4. Pull the latest changes from GitHub.
+
+   ```bash
+   git pull origin main
+   ```
+
+5. Ensure the project directory contains the `package.json` file.
+
+6. Install the required dependencies.
+
+   ```bash
+   npm install
+   ```
+
+7. Start the application.
+
+   ```bash
+   npm start
+   ```
+
+8. Open the application in your web browser.
+
+   **Application URL:** [http://localhost:4200](http://localhost:4200)
+
+### Updating an Existing Local Repository
+
+If you have already cloned the repository, run the following commands from the project directory:
+
+```bash
+git switch main
+git pull origin main
+npm install
+npm start
+```
+
+### Data Storage
+
+The application uses a local JSON file for initial sample data and browser local storage for data persistence. A separate JSON Server is not required.
+
+### Stopping the Application
+
+Press `Ctrl + C` in the terminal to stop the local development server.
 
 ## GitHub Collaboration
 
@@ -162,7 +213,6 @@ All completed features will be reviewed through GitHub pull requests before bein
 The project will be considered complete when all MVP features are implemented, integrated and tested. Users must be able to register, log in, manage their personal skills and browse skills from other users.
 
 Stretch goals will be implemented after all core functionality is working.
-
 
 
 
