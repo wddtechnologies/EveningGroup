@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Skills | Skillzville</title>
+  <link rel="stylesheet" href="./styles/skillzvilleMain.css" />
+</head>
+<body>
+  <header class="topNavbar">
+    <a href="./index.html" class="brandLogo">Skillz<span class="brandAccent">ville</span></a>
+    <nav class="navLinksGroup">
+      <a href="./index.html" class="navLink">Home</a>
+      <a href="./browse.html" class="navLink navLinkActive">Browse Skills</a>
+      <a href="./postSkill.html" class="navLink">Post a Skill</a>
+      <a href="./dashboard.html" class="navLink">My Dashboard</a>
+      <span id="navUserBadge" class="userStatusPill hiddenElement"></span>
+      <button id="navLogoutButton" type="button" class="outlineDangerButton hiddenElement">Log Out</button>
+    </nav>
+  </header>
+
+  <main class="pageContainer">
+    <section class="browseHeader">
+      <div>
+        <h1 class="pageHeading">Skill Directory</h1>
+        <p class="pageSubheading">Filter by category, search by keyword, or find peers ready to swap.</p>
+      </div>
+      <a href="./postSkill.html" class="primaryButton" style="text-decoration: none;">+ Post a Skill</a>
+    </section>
+
+    <!-- Search, Type Toggle & Category Pills -->
+    <section class="filterControlPanel">
+      <div class="searchAndTypeRow">
+        <input
+          id="skillSearchInput"
+          type="search"
+          class="formInput"
+          placeholder="Search by skill, title, description, or member name..."
+          aria-label="Search skills"
+        />
+
+        <div class="typeToggleGroup" role="group" aria-label="Filter by listing type">
+          <button type="button" class="typeToggleButton typeToggleButtonActive" data-listing-type="all">
+            All Listings
+          </button>
+          <button type="button" class="typeToggleButton" data-listing-type="offer">
+            Skills Offered
+          </button>
+          <button type="button" class="typeToggleButton" data-listing-type="request">
+            Want to Learn
+          </button>
+        </div>
+      </div>
+
+      <div id="categoryPillsContainer" class="categoryPillsRow" role="group" aria-label="Filter by category">
+        <!-- Populated dynamically from SKILL_CATEGORIES -->
+      </div>
+    </section>
+
+    <div id="browseToastBanner" class="feedbackBanner feedbackSuccess hiddenElement" role="status"></div>
+
+    <div class="resultsSummaryBar">
+      <span id="resultsCountLabel">Loading skills...</span>
+      <button id="clearFiltersButton" type="button" class="secondaryButton">Reset Filters</button>
+    </div>
+
+    <!-- Skill Cards Grid -->
+    <section id="skillsGridContainer" class="skillsGrid" aria-live="polite"></section>
+  </main>
+
+  <script type="module" src="./dist/pages/browseSkillsPage.js"></script>
+</body>
+</html>
