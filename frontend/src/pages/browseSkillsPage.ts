@@ -7,8 +7,8 @@ import {
 import { AuthService } from '../services/authService.js';
 import { SkillDataService } from '../services/skillDataService.js';
 
-const authService = new AuthService('./data/skillzvilleSeed.json');
-const skillDataService = new SkillDataService('./data/skillzvilleSeed.json');
+const authService = new AuthService();
+const skillDataService = new SkillDataService();
 
 let selectedCategory: SkillCategory | 'All' = 'All';
 let selectedListingType: ListingType | 'all' = 'all';

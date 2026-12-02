@@ -1,8 +1,8 @@
 import { AuthService } from '../services/authService.js';
 import { SkillDataService } from '../services/skillDataService.js';
 
-const authService = new AuthService('./data/skillzvilleSeed.json');
-const skillDataService = new SkillDataService('./data/skillzvilleSeed.json');
+const authService = new AuthService();
+const skillDataService = new SkillDataService();
 
 const loginForm = document.getElementById('loginForm') as HTMLFormElement;
 const registerForm = document.getElementById('registerForm') as HTMLFormElement;

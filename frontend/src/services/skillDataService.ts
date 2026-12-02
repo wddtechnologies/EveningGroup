@@ -1,11 +1,8 @@
 import {
   ListingType,
   SkillCategory,
-  SkillItem,
-  SkillzvilleSeedData
+  SkillItem
 } from '../models/skillzvilleModels.js';
-
-const SKILLS_STORAGE_KEY = 'skillzvilleSkills';
 
 export interface SkillFilterCriteria {
   searchQuery?: string;
@@ -14,26 +11,18 @@ export interface SkillFilterCriteria {
 }
 
 export class SkillDataService {
-  private seedFilePath: string;
+  private skillsApiUrl: string;
 
-  constructor(seedFilePath = './data/skillzvilleSeed.json') {
-    this.seedFilePath = seedFilePath;
+  constructor(skillsApiUrl = '/api/skills') {
+    this.skillsApiUrl = skillsApiUrl;
   }
 
   public async initializeSkills(): Promise<SkillItem[]> {
-    const existingSkillsJson = localStorage.getItem(SKILLS_STORAGE_KEY);
-    if (existingSkillsJson) {
-      return JSON.parse(existingSkillsJson) as SkillItem[];
-    }
-
-    const response = await fetch(this.seedFilePath);
+    const response = await fetch(this.skillsApiUrl);
     if (!response.ok) {
-      throw new Error(`Failed to load seed skills from ${this.seedFilePath}`);
+      throw new Error('Failed to load skills from REST API.');
     }
-
-    const seedData = (await response.json()) as SkillzvilleSeedData;
-    localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(seedData.skills));
-    return seedData.skills;
+    return (await response.json()) as SkillItem[];
   }
 
   public async getAllSkills(): Promise<SkillItem[]> {
@@ -80,56 +69,55 @@ export class SkillDataService {
   public async createSkill(
     newSkillInput: Omit<SkillItem, 'skillId' | 'createdDate' | 'status'>
   ): Promise<SkillItem> {
-    const allSkills = await this.initializeSkills();
+    const response = await fetch(this.skillsApiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newSkillInput)
+    });
 
-    const createdSkill: SkillItem = {
-      ...newSkillInput,
-      skillId: `skill-${Date.now()}`,
-      status: 'available',
-      createdDate: new Date().toISOString().split('T')[0]
-    };
+    if (!response.ok) {
+      const errorBody = (await response.json().catch(() => ({}))) as { message?: string };
+      throw new Error(errorBody.message || 'Failed to save skill via REST API.');
+    }
 
-    const updatedSkills = [createdSkill, ...allSkills];
-    localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(updatedSkills));
-    return createdSkill;
+    return (await response.json()) as SkillItem;
   }
 
   public async updateSkill(
     skillId: string,
     updatedFields: Partial<Omit<SkillItem, 'skillId' | 'ownerId'>>
   ): Promise<SkillItem | null> {
-    const allSkills = await this.initializeSkills();
-    let updatedItem: SkillItem | null = null;
-
-    const updatedSkills = allSkills.map((skill) => {
-      if (skill.skillId === skillId) {
-        updatedItem = { ...skill, ...updatedFields };
-        return updatedItem;
-      }
-      return skill;
+    const response = await fetch(`${this.skillsApiUrl}/${encodeURIComponent(skillId)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedFields)
     });
 
-    if (updatedItem) {
-      localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(updatedSkills));
+    if (response.status === 404) {
+      return null;
     }
 
-    return updatedItem;
+    if (!response.ok) {
+      const errorBody = (await response.json().catch(() => ({}))) as { message?: string };
+      throw new Error(errorBody.message || 'Failed to save skill via REST API.');
+    }
+
+    return (await response.json()) as SkillItem;
   }
 
   public async deleteSkill(skillId: string): Promise<boolean> {
-    const allSkills = await this.initializeSkills();
-    const filteredSkills = allSkills.filter((skill) => skill.skillId !== skillId);
+    const response = await fetch(`${this.skillsApiUrl}/${encodeURIComponent(skillId)}`, {
+      method: 'DELETE'
+    });
 
-    if (filteredSkills.length === allSkills.length) {
+    if (response.status === 404) {
       return false;
     }
 
-    localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(filteredSkills));
-    return true;
-  }
+    if (!response.ok) {
+      throw new Error('Failed to delete skill via REST API.');
+    }
 
-  public async resetDemoData(): Promise<SkillItem[]> {
-    localStorage.removeItem(SKILLS_STORAGE_KEY);
-    return this.initializeSkills();
+    return true;
   }
 }

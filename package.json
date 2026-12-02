@@ -1,11 +1,14 @@
 {
+  "name": "skillzville",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p frontend/tsconfig.json",
+    "start": "npm run build && node backend/server.cjs",
+    "serve": "node backend/server.cjs"
+  },
   "devDependencies": {
     "json-server": "^1.0.0-beta.15",
     "typescript": "^7.0.2"
-  },
-  "scripts": {
-    "build": "tsc",
-    "start": "npm run build && node server.cjs",
-    "serve": "node server.cjs"
   }
 }

@@ -20,13 +20,9 @@ import { AuthService } from '../services/authService.js';
 import { SkillDataService } from '../services/skillDataService.js';
 import { SkillItem } from '../models/skillzvilleModels.js';
 
-const auth = new AuthService(
-    './data/skillzvilleSeed.json'
-);
+const auth = new AuthService();
 
-const skillDataService = new SkillDataService(
-    './data/skillzvilleSeed.json'
-);
+const skillDataService = new SkillDataService();
 
 /* =========================================
    CONTACT FORM MODEL
