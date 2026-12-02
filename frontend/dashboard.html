@@ -1,12 +1,98 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Dashboard | Skillzville</title><link rel="stylesheet" href="./styles/skillzvilleMain.css"></head><body><header class="topNavbar">
-    <a href="./index.html" class="brandLogo">Skillz<span class="brandAccent">ville</span></a>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Dashboard | Skillzville</title>
+  <link rel="stylesheet" href="./styles/skillzvilleMain.css" />
+</head>
+<body class="dashboardPage">
+  <header class="topNavbar">
+    <a href="./index.html" class="brandLogo">
+      <span class="brandMark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 10l5-5 5 5" />
+          <path d="M12 5v9" />
+          <path d="M17 14l-5 5-5-5" />
+          <path d="M12 19v-9" />
+        </svg>
+      </span>
+      <span class="brandWordmark">Skillz<span class="brandAccent">ville</span></span>
+    </a>
     <nav class="navLinksGroup">
       <a href="./index.html" class="navLink">Home</a>
       <a href="./browse.html" class="navLink">Browse Skills</a>
       <a href="./postSkill.html" class="navLink">Post a Skill</a>
       <a href="./dashboard.html" class="navLink navLinkActive">My Dashboard</a>
+      <a href="./members.html" class="navLink">Members</a>
       <span id="navUserBadge" class="userStatusPill hiddenElement"></span>
       <button id="navLogoutButton" type="button" class="outlineDangerButton hiddenElement">Log Out</button>
     </nav>
-  </header><main class="pageContainer"><section class="browseHeader"><div><h1 class="pageHeading" id="welcome">My Dashboard</h1><p class="pageSubheading">Manage your teaching offers and learning requests.</p></div><a class="primaryButton" href="./postSkill.html">+ Post a Skill</a></section><section class="dashboardStats"><div class="skillCard">My Skills<strong id="total">0</strong></div><div class="skillCard">Teaching<strong id="offers">0</strong></div><div class="skillCard">Learning<strong id="requests">0</strong></div></section><p id="feedback" role="status"></p><h2>My Skills</h2><section id="mySkills" class="skillsGrid"></section></main><script type="module" src="./dist/pages/dashboardPage.js"></script></body></html>
+  </header>
+
+  <main class="pageContainer">
+    <section class="browseHeader dashboardHero">
+      <div>
+        <p class="eyebrow">YOUR LEARNING SPACE</p>
+        <h1 class="pageHeading" id="welcome">My Dashboard</h1>
+        <p class="pageSubheading">Manage your teaching offers, learning goals, swap requests, saved skills, and messages.</p>
+      </div>
+      <a class="primaryButton" href="./postSkill.html">+ Post a Skill</a>
+    </section>
+
+    <section class="dashboardStats">
+      <div class="skillCard statTotal">
+        <span class="statIcon" aria-hidden="true">▦</span>
+        <span>My Skills</span>
+        <strong id="total">0</strong>
+        <small>Total active listings</small>
+      </div>
+      <div class="skillCard statTeach">
+        <span class="statIcon" aria-hidden="true">↗</span>
+        <span>Teaching</span>
+        <strong id="offers">0</strong>
+        <small>Skills you can share</small>
+      </div>
+      <div class="skillCard statLearn">
+        <span class="statIcon" aria-hidden="true">✦</span>
+        <span>Learning</span>
+        <strong id="requests">0</strong>
+        <small>Skills you want to learn</small>
+      </div>
+    </section>
+
+    <p id="feedback" role="status"></p>
+
+    <!-- Dashboard Workspace Tabs -->
+    <nav class="dashboardTabsBar" role="tablist" aria-label="Dashboard sections">
+      <button type="button" role="tab" class="dashboardTabButton dashboardTabButtonActive" data-tab="teaching">
+        Skills Teaching <span id="tabCountTeaching" class="tabCountBadge">0</span>
+      </button>
+      <button type="button" role="tab" class="dashboardTabButton" data-tab="learning">
+        Skills Learning <span id="tabCountLearning" class="tabCountBadge">0</span>
+      </button>
+      <button type="button" role="tab" class="dashboardTabButton" data-tab="swaps">
+        Swap Requests <span id="tabCountSwaps" class="tabCountBadge">0</span>
+      </button>
+      <button type="button" role="tab" class="dashboardTabButton" data-tab="saved">
+        Saved Skills <span id="tabCountSaved" class="tabCountBadge">0</span>
+      </button>
+      <button type="button" role="tab" class="dashboardTabButton" data-tab="messages">
+        Messages <span id="tabCountMessages" class="tabCountBadge">0</span>
+      </button>
+    </nav>
+
+    <div class="sectionHeading">
+      <div>
+        <h2 id="activeTabTitle">Skills Teaching</h2>
+        <p id="activeTabSubtitle">Skills you offer to share with peers.</p>
+      </div>
+      <a href="./browse.html" class="secondaryButton">Explore skills →</a>
+    </div>
+
+    <section id="mySkills" class="skillsGrid" aria-live="polite"></section>
+  </main>
+
+  <script type="module" src="./dist/pages/dashboardPage.js"></script>
+</body>
+</html>

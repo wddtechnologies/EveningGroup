@@ -2,7 +2,8 @@ import {
   ListingType,
   SKILL_CATEGORIES,
   SkillCategory,
-  SkillItem
+  SkillItem,
+  UserProfile
 } from '../models/skillzvilleModels.js';
 import { AuthService } from '../services/authService.js';
 import { SkillDataService } from '../services/skillDataService.js';
@@ -15,7 +16,7 @@ let selectedListingType: ListingType | 'all' = 'all';
 let currentSearchQuery = '';
 
 const skillSearchInput = document.getElementById('skillSearchInput') as HTMLInputElement;
-const categoryPillsContainer = document.getElementById('categoryPillsContainer') as HTMLDivElement;
+const categoryFilterSelect = document.getElementById('categoryFilterSelect') as HTMLSelectElement;
 const skillsGridContainer = document.getElementById('skillsGridContainer') as HTMLElement;
 const resultsCountLabel = document.getElementById('resultsCountLabel') as HTMLSpanElement;
 const clearFiltersButton = document.getElementById('clearFiltersButton') as HTMLButtonElement;
@@ -44,25 +45,15 @@ function showBrowseToast(message: string): void {
   }, 3500);
 }
 
-function renderCategoryPills(): void {
-  const allCategories: Array<SkillCategory | 'All'> = ['All', ...SKILL_CATEGORIES];
-  categoryPillsContainer.innerHTML = '';
+function populateCategoryDropdown(): void {
+  categoryFilterSelect.replaceChildren();
+  categoryFilterSelect.add(new Option('All Categories', 'All'));
 
-  allCategories.forEach((category) => {
-    const pillButton = document.createElement('button');
-    pillButton.type = 'button';
-    pillButton.textContent = category;
-    pillButton.className =
-      category === selectedCategory ? 'categoryPill categoryPillActive' : 'categoryPill';
+  for (const category of SKILL_CATEGORIES) {
+    categoryFilterSelect.add(new Option(category, category));
+  }
 
-    pillButton.addEventListener('click', () => {
-      selectedCategory = category;
-      renderCategoryPills();
-      refreshSkillGrid();
-    });
-
-    categoryPillsContainer.appendChild(pillButton);
-  });
+  categoryFilterSelect.value = selectedCategory;
 }
 
 function escapeHtml(rawText: string): string {
@@ -82,12 +73,31 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
   const currentUser = authService.getCurrentUser();
   const isOwnListing = currentUser?.userId === skill.ownerId;
   const isPending = skill.status === 'pending';
+  const isMatched = skill.status === 'matched';
+
+  const savedSkillIds = currentUser?.savedSkillIds ?? [];
+  const isSaved = savedSkillIds.includes(skill.skillId);
+  const bookmarkButtonHtml =
+    currentUser && !isOwnListing
+      ? `<button
+          type="button"
+          class="bookmarkIconButton ${isSaved ? 'bookmarkIconButtonSaved' : ''}"
+          data-skill-id="${escapeHtml(skill.skillId)}"
+          aria-label="${isSaved ? 'Remove from saved skills' : 'Save skill'}"
+          aria-pressed="${isSaved}"
+          title="${isSaved ? 'Saved — click to remove' : 'Save skill for later'}"
+        >${isSaved ? '★' : '☆'}</button>`
+      : '';
 
   let actionButtonHtml = '';
   if (isOwnListing) {
     actionButtonHtml = `<span class="categoryBadge">Your Listing</span>`;
+  } else if (isMatched) {
+    actionButtonHtml = `<span class="listingTypeBadgeOffer">Swap Matched</span>`;
   } else if (isPending) {
-    actionButtonHtml = `<button type="button" class="secondaryButton" disabled>Swap Requested</button>`;
+    const requestedByLabel =
+      skill.requestedByUserId === currentUser?.userId ? 'Swap Requested by You' : 'Swap Pending';
+    actionButtonHtml = `<button type="button" class="secondaryButton" disabled>${requestedByLabel}</button>`;
   } else {
     actionButtonHtml = `<button type="button" class="primaryButton proposeSwapButton" data-skill-id="${escapeHtml(skill.skillId)}">Propose Swap</button>`;
   }
@@ -96,7 +106,10 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
     <div>
       <div class="skillCardTopBadges">
         <span class="${typeBadgeClass}">${typeBadgeLabel}</span>
-        <span class="categoryBadge">${escapeHtml(skill.category)}</span>
+        <div class="skillCardBadgeCluster">
+          <span class="categoryBadge">${escapeHtml(skill.category)}</span>
+          ${bookmarkButtonHtml}
+        </div>
       </div>
       <h2 class="skillCardTitle">${escapeHtml(skill.title)}</h2>
       <p class="skillTopicLine">${escapeHtml(skill.skillName)} • ${escapeHtml(skill.skillLevel)} (${skill.estimatedHours} hr)</p>
@@ -105,7 +118,11 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
 
     <div class="skillCardFooter">
       <div>
-        <strong>${escapeHtml(skill.ownerName)}</strong><br />
+        <a
+          href="./members.html?userId=${encodeURIComponent(skill.ownerId)}"
+          class="ownerProfileLink"
+          title="View ${escapeHtml(skill.ownerName)}'s bio and skills"
+        >${escapeHtml(skill.ownerName)} <span aria-hidden="true">↗</span></a><br />
         <span>Posted ${escapeHtml(skill.createdDate)}</span>
       </div>
       <div>
@@ -114,21 +131,55 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
     </div>
   `;
 
-  const proposeButton = cardArticle.querySelector<HTMLButtonElement>('.proposeSwapButton');
-  if (proposeButton) {
-    proposeButton.addEventListener('click', async () => {
+  const bookmarkButton = cardArticle.querySelector<HTMLButtonElement>('.bookmarkIconButton');
+  if (bookmarkButton) {
+    bookmarkButton.addEventListener('click', async () => {
       const signedInUser = authService.getCurrentUser();
       if (!signedInUser) {
         window.location.href = './index.html';
         return;
       }
 
-          const params = new URLSearchParams({
-            skillId: skill.skillId
-          });
+      bookmarkButton.disabled = true;
+      const response = await fetch(
+        `/api/users/${encodeURIComponent(signedInUser.userId)}/saved`,
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ skillId: skill.skillId })
+        }
+      );
 
-          window.location.href = `./contact.html?${params.toString()}`;
-              });
+      if (response.ok) {
+        const updatedUser = (await response.json()) as UserProfile;
+        localStorage.setItem('skillzvilleCurrentUser', JSON.stringify(updatedUser));
+        const nowSaved = (updatedUser.savedSkillIds ?? []).includes(skill.skillId);
+        showBrowseToast(
+          nowSaved
+            ? `Saved "${skill.skillName}" to your Dashboard!`
+            : `Removed "${skill.skillName}" from Saved Skills.`
+        );
+        await refreshSkillGrid();
+      } else {
+        bookmarkButton.disabled = false;
+      }
+    });
+  }
+
+  const proposeButton = cardArticle.querySelector<HTMLButtonElement>('.proposeSwapButton');
+  if (proposeButton) {
+    proposeButton.addEventListener('click', () => {
+      const signedInUser = authService.getCurrentUser();
+      if (!signedInUser) {
+        window.location.href = './index.html';
+        return;
+      }
+
+      const queryParams = new URLSearchParams({
+        skillId: skill.skillId
+      });
+      window.location.href = `./contact.html?${queryParams.toString()}`;
+    });
   }
 
   return cardArticle;
@@ -148,7 +199,7 @@ async function refreshSkillGrid(): Promise<void> {
     skillsGridContainer.innerHTML = `
       <div class="emptyStateCard" style="grid-column: 1 / -1;">
         <h3>No matching skills found</h3>
-        <p>Try clearing your search term or switching back to "All" categories.</p>
+        <p>Try clearing your search term or switching back to "All Categories".</p>
       </div>
     `;
     return;
@@ -162,8 +213,21 @@ async function refreshSkillGrid(): Promise<void> {
 
 async function initializeBrowsePage(): Promise<void> {
   renderNavbarSession();
-  renderCategoryPills();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const swapToastMessage = urlParams.get('swapSent');
+  if (swapToastMessage) {
+    showBrowseToast(swapToastMessage);
+    window.history.replaceState({}, '', './browse.html');
+  }
+
+  populateCategoryDropdown();
   await refreshSkillGrid();
+
+  categoryFilterSelect.addEventListener('change', () => {
+    selectedCategory = categoryFilterSelect.value as SkillCategory | 'All';
+    refreshSkillGrid();
+  });
 
   skillSearchInput.addEventListener('input', () => {
     currentSearchQuery = skillSearchInput.value;
@@ -185,12 +249,12 @@ async function initializeBrowsePage(): Promise<void> {
     selectedListingType = 'all';
     currentSearchQuery = '';
     skillSearchInput.value = '';
+    categoryFilterSelect.value = 'All';
 
     typeToggleButtons.forEach((btn) => {
       btn.classList.toggle('typeToggleButtonActive', btn.dataset.listingType === 'all');
     });
 
-    renderCategoryPills();
     refreshSkillGrid();
   });
 

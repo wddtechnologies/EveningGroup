@@ -6,14 +6,25 @@
   <title>Skillzville | Peer-to-Peer Skill Swap</title>
   <link rel="stylesheet" href="./styles/skillzvilleMain.css" />
 </head>
-<body>
+<body class="landingPage">
   <header class="topNavbar">
-    <a href="./index.html" class="brandLogo">Skillz<span class="brandAccent">ville</span></a>
+    <a href="./index.html" class="brandLogo">
+      <span class="brandMark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 10l5-5 5 5" />
+          <path d="M12 5v9" />
+          <path d="M17 14l-5 5-5-5" />
+          <path d="M12 19v-9" />
+        </svg>
+      </span>
+      <span class="brandWordmark">Skillz<span class="brandAccent">ville</span></span>
+    </a>
     <nav class="navLinksGroup">
       <a href="./index.html" class="navLink navLinkActive">Home</a>
       <a href="./browse.html" class="navLink">Browse Skills</a>
       <a href="./postSkill.html" class="navLink">Post a Skill</a>
       <a href="./dashboard.html" class="navLink">My Dashboard</a>
+      <a href="./members.html" class="navLink">Members</a>
       <span id="navUserBadge" class="userStatusPill hiddenElement"></span>
       <button id="navLogoutButton" type="button" class="outlineDangerButton hiddenElement">Log Out</button>
     </nav>
@@ -21,9 +32,9 @@
 
   <main class="pageContainer">
     <section class="landingGrid">
-      <!-- Left Column: Value Proposition & Quick Demo Access -->
+      <!-- Left Column: Navy/Teal Hero & Quick Demo Access -->
       <div class="heroCard">
-        <span class="heroTagline">Community Skill Exchange</span>
+        <p class="eyebrow">COMMUNITY SKILL EXCHANGE</p>
         <h1 class="heroTitle">Trade what you know for what you want to learn.</h1>
         <p class="heroDescription">
           Skillzville connects learners, builders, and creators to swap practical skills—from TypeScript and Figma critiques to music production and conversational languages.
@@ -63,11 +74,12 @@
       <!-- Right Column: Login & Registration Card -->
       <div class="authCard">
         <div id="loggedInSummaryPanel" class="hiddenElement">
+          <p class="eyebrow">ACTIVE SESSION</p>
           <h2 class="skillCardTitle">You are signed in!</h2>
           <p id="loggedInWelcomeText" class="heroDescription"></p>
           <div class="demoButtonsRow">
-            <a href="./browse.html" class="primaryButton" style="text-decoration: none;">Explore Skill Directory</a>
-            <a href="./dashboard.html" class="secondaryButton" style="text-decoration: none;">Open My Dashboard</a>
+            <a href="./browse.html" class="primaryButton">Explore Skill Directory</a>
+            <a href="./dashboard.html" class="secondaryButton">Open My Dashboard</a>
           </div>
         </div>
 

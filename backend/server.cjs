@@ -193,6 +193,24 @@ function validateSkillFields(payload, isPartialUpdate, existingUsers) {
     }
   }
 
+  if (isPartialUpdate && payload.requestedByUserId !== undefined) {
+    if (payload.requestedByUserId === null) {
+      sanitized.requestedByUserId = null;
+      sanitized.requestedByName = null;
+      sanitized.requestedByEmail = null;
+    } else {
+      const requestedByUserId = String(payload.requestedByUserId).trim();
+      const requesterExists = existingUsers.some((user) => user.userId === requestedByUserId);
+      if (!requesterExists) {
+        validationErrors.push('Requested swap user does not exist.');
+      } else {
+        sanitized.requestedByUserId = requestedByUserId;
+        sanitized.requestedByName = String(payload.requestedByName ?? '').trim();
+        sanitized.requestedByEmail = String(payload.requestedByEmail ?? '').trim().toLowerCase();
+      }
+    }
+  }
+
   if (!isPartialUpdate) {
     const ownerId = String(payload.ownerId ?? '').trim();
     const ownerName = String(payload.ownerName ?? '').trim();
@@ -373,6 +391,102 @@ http.createServer(async (req, res) => {
         }
       }
 
+      // GET /api/messages?userId=...
+      if (req.method === 'GET' && pathname === '/api/messages') {
+        const allMessages = Array.isArray(database.messages) ? database.messages : [];
+        const recipientFilter = new URL(req.url, 'http://localhost').searchParams.get('userId');
+        const filtered = recipientFilter
+          ? allMessages.filter((msg) => msg.recipientId === recipientFilter || msg.senderId === recipientFilter)
+          : allMessages;
+        return sendJson(res, 200, filtered);
+      }
+
+      // POST /api/messages
+      if (req.method === 'POST' && pathname === '/api/messages') {
+        const body = await parseRequestBody(req);
+        const senderId = String(body.senderId ?? '').trim();
+        const recipientId = String(body.recipientId ?? '').trim();
+        const subject = String(body.subject ?? '').trim();
+        const messageBody = String(body.body ?? '').trim();
+
+        if (!senderId || !recipientId || subject.length < 3 || messageBody.length < 5) {
+          return sendJson(res, 400, { message: 'Sender, recipient, subject, and message body are required.' });
+        }
+
+        if (!Array.isArray(database.messages)) {
+          database.messages = [];
+        }
+
+        const createdMessage = {
+          messageId: `msg-${Date.now()}`,
+          senderId,
+          senderName: String(body.senderName ?? '').trim(),
+          senderEmail: String(body.senderEmail ?? '').trim(),
+          recipientId,
+          recipientName: String(body.recipientName ?? '').trim(),
+          skillId: body.skillId ? String(body.skillId).trim() : null,
+          skillName: body.skillName ? String(body.skillName).trim() : null,
+          reason: String(body.reason ?? 'exchange').trim(),
+          subject,
+          body: messageBody,
+          sentDate: new Date().toISOString().split('T')[0]
+        };
+
+        database.messages.unshift(createdMessage);
+        writeDatabase(database);
+        return sendJson(res, 201, createdMessage);
+      }
+
+      // DELETE /api/messages/:messageId
+      const messageIdMatch = pathname.match(/^\/api\/messages\/([^/]+)$/);
+      if (req.method === 'DELETE' && messageIdMatch) {
+        const targetMessageId = messageIdMatch[1];
+        if (!Array.isArray(database.messages)) {
+          return sendJson(res, 404, { message: 'Message not found.' });
+        }
+
+        const messageIndex = database.messages.findIndex(
+          (message) => message.messageId === targetMessageId
+        );
+        if (messageIndex === -1) {
+          return sendJson(res, 404, { message: 'Message not found.' });
+        }
+
+        database.messages.splice(messageIndex, 1);
+        writeDatabase(database);
+        return sendJson(res, 200, { deleted: true, messageId: targetMessageId });
+      }
+
+      // PATCH /api/users/:userId/saved (Toggle saved skill ID)
+      const savedSkillsMatch = pathname.match(/^\/api\/users\/([^/]+)\/saved$/);
+      if (req.method === 'PATCH' && savedSkillsMatch) {
+        const targetUserId = savedSkillsMatch[1];
+        const userIndex = database.users.findIndex((u) => u.userId === targetUserId);
+        if (userIndex === -1) {
+          return sendJson(res, 404, { message: 'User not found.' });
+        }
+
+        const body = await parseRequestBody(req);
+        const skillId = String(body.skillId ?? '').trim();
+        if (!skillId) {
+          return sendJson(res, 400, { message: 'skillId is required.' });
+        }
+
+        const currentSaved = Array.isArray(database.users[userIndex].savedSkillIds)
+          ? database.users[userIndex].savedSkillIds
+          : [];
+        const alreadySaved = currentSaved.includes(skillId);
+        database.users[userIndex].savedSkillIds = alreadySaved
+          ? currentSaved.filter((id) => id !== skillId)
+          : [...currentSaved, skillId];
+
+        writeDatabase(database);
+        const { password: omittedPassword, ...safeUser } = database.users[userIndex];
+        return sendJson(res, 200, safeUser);
+      }
+
+      return sendJson(res, 405, { message: `Route or method ${req.method} ${pathname} is not supported.` });
+
       return sendJson(res, 405, { message: `Route or method ${req.method} ${pathname} is not supported.` });
     } catch (error) {
       const statusCode = error && typeof error.statusCode === 'number' ? error.statusCode : 500;
@@ -397,8 +511,8 @@ http.createServer(async (req, res) => {
   const isAllowedPath =
     resolvedFilePath.startsWith(frontendRoot + path.sep) &&
     mimeTypes[extension] &&
-    (/^\/(index|browse|dashboard|postSkill|contact)\.html$/.test(requestedPath) ||
-      /^\/(dist|styles)\//.test(requestedPath));
+    (/^\/(index|browse|dashboard|postSkill|contact|members)\.html$/.test(requestedPath) ||
+    /^\/(dist|styles)\//.test(requestedPath));
 
   if (!isAllowedPath) {
     res.writeHead(404).end('Not found');

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Members | Skillzville</title>
+  <link rel="stylesheet" href="./styles/skillzvilleMain.css" />
+</head>
+<body class="browsePage">
+  <header class="topNavbar">
+    <a href="./index.html" class="brandLogo">
+      <span class="brandMark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 10l5-5 5 5" />
+          <path d="M12 5v9" />
+          <path d="M17 14l-5 5-5-5" />
+          <path d="M12 19v-9" />
+        </svg>
+      </span>
+      <span class="brandWordmark">Skillz<span class="brandAccent">ville</span></span>
+    </a>
+    <nav class="navLinksGroup">
+      <a href="./index.html" class="navLink">Home</a>
+      <a href="./browse.html" class="navLink">Browse Skills</a>
+      <a href="./postSkill.html" class="navLink">Post a Skill</a>
+      <a href="./dashboard.html" class="navLink">My Dashboard</a>
+      <a href="./members.html" class="navLink navLinkActive">Members</a>
+      <span id="navUserBadge" class="userStatusPill hiddenElement"></span>
+      <button id="navLogoutButton" type="button" class="outlineDangerButton hiddenElement">Log Out</button>
+    </nav>
+  </header>
+
+  <main class="pageContainer">
+    <section class="browseHeader browseHero">
+      <div>
+        <p class="eyebrow">PEER NETWORK</p>
+        <h1 class="pageHeading">Community Members</h1>
+        <p class="pageSubheading">Explore member bios, view the skills they offer, and start a learning connection.</p>
+      </div>
+      <a href="./browse.html" class="primaryButton">Browse All Skills →</a>
+    </section>
+
+    <!-- Expanded Member Bio & Offered Skills Spotlight (shown when a member is selected) -->
+    <section id="memberProfileSpotlight" class="filterControlPanel hiddenElement" aria-live="polite"></section>
+
+    <section class="filterControlPanel">
+      <input
+        id="memberSearchInput"
+        type="search"
+        class="formInput"
+        placeholder="Search members by name, bio, or skill..."
+        aria-label="Search members"
+      />
+    </section>
+
+    <section id="membersGridContainer" class="skillsGrid" aria-live="polite"></section>
+  </main>
+
+  <script type="module" src="./dist/pages/membersPage.js"></script>
+</body>
+</html>

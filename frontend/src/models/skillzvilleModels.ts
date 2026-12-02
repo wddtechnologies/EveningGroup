@@ -1,4 +1,17 @@
-export const SKILL_CATEGORIES = [
+export type SkillCategory =
+  | 'Coding & Tech'
+  | 'Design & Creative'
+  | 'Music & Audio'
+  | 'Languages'
+  | 'Business & Marketing'
+  | 'Lifestyle & Wellness'
+  | 'Academics & Tutoring';
+
+export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced';
+export type ListingType = 'offer' | 'request';
+export type SkillStatus = 'available' | 'pending' | 'matched';
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
   'Coding & Tech',
   'Design & Creative',
   'Music & Audio',
@@ -6,23 +19,16 @@ export const SKILL_CATEGORIES = [
   'Business & Marketing',
   'Lifestyle & Wellness',
   'Academics & Tutoring'
-] as const;
-
-export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
-
-export type ListingType = 'offer' | 'request';
-
-export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced';
-
-export type SkillStatus = 'available' | 'pending' | 'matched';
+];
 
 export interface UserProfile {
   userId: string;
   fullName: string;
   email: string;
-  password: string;
+  password?: string;
   bio: string;
   joinedDate: string;
+  savedSkillIds?: string[];
 }
 
 export interface SkillItem {
@@ -30,18 +36,37 @@ export interface SkillItem {
   ownerId: string;
   ownerName: string;
   ownerEmail: string;
-  listingType: ListingType;
   title: string;
   skillName: string;
   category: SkillCategory;
   skillLevel: SkillLevel;
+  listingType: ListingType;
   estimatedHours: number;
   description: string;
   status: SkillStatus;
   createdDate: string;
+  requestedByUserId?: string | null;
+  requestedByName?: string | null;
+  requestedByEmail?: string | null;
 }
 
 export interface SkillzvilleSeedData {
   users: UserProfile[];
   skills: SkillItem[];
+  messages?: DirectMessage[];
+}
+
+export interface DirectMessage {
+  messageId: string;
+  senderId: string;
+  senderName: string;
+  senderEmail: string;
+  recipientId: string;
+  recipientName: string;
+  skillId?: string | null;
+  skillName?: string | null;
+  reason: string;
+  subject: string;
+  body: string;
+  sentDate: string;
 }

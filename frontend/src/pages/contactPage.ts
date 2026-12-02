@@ -18,7 +18,7 @@
 
 import { AuthService } from '../services/authService.js';
 import { SkillDataService } from '../services/skillDataService.js';
-import { SkillItem } from '../models/skillzvilleModels.js';
+import { SkillItem, UserProfile } from '../models/skillzvilleModels.js';
 
 const auth = new AuthService();
 
@@ -174,28 +174,21 @@ async function initContactPage(): Promise<void> {
     let isSubmitting = false;
     let requestCompleted = false;
 
-    /* =====================================
-       SELECTED SKILL INTEGRATION
+/* =====================================
+       SELECTED SKILL & MEMBER INTEGRATION
     ===================================== */
 
-    const params = new URLSearchParams(
-        window.location.search
-    );
-
+    const params = new URLSearchParams(window.location.search);
     const skillId = params.get('skillId');
+    const targetUserId = params.get('userId');
 
     let selectedSkill: SkillItem | undefined;
+    let selectedMember: UserProfile | undefined;
 
     if (skillId) {
-
         try {
-
-            const skills =
-                await skillDataService.getAllSkills();
-
-            selectedSkill = skills.find(
-                skill => skill.skillId === skillId
-            );
+            const skills = await skillDataService.getAllSkills();
+            selectedSkill = skills.find(skill => skill.skillId === skillId);
 
             // Prevent invalid or unavailable requests.
             if (
@@ -203,72 +196,75 @@ async function initContactPage(): Promise<void> {
                 selectedSkill.ownerId === currentUser.userId ||
                 selectedSkill.status !== 'available'
             ) {
-
                 window.location.replace('./browse.html');
-
                 return;
             }
-
         } catch (error) {
-
-            console.error(
-                'Unable to load selected skill:',
-                error
-            );
-
+            console.error('Unable to load selected skill:', error);
             submissionError.textContent =
-                'Unable to load the selected skill. ' +
-                'Please return to Browse Skills and try again.';
-
+                'Unable to load the selected skill. Please return to Browse Skills and try again.';
             submissionError.hidden = false;
+            return;
+        }
+    } else if (targetUserId) {
+        try {
+            const usersResponse = await fetch('/api/users');
+            if (!usersResponse.ok) {
+                throw new Error('Failed to load members.');
+            }
+            const users = (await usersResponse.json()) as UserProfile[];
+            selectedMember = users.find(member => member.userId === targetUserId);
 
+            if (!selectedMember || selectedMember.userId === currentUser.userId) {
+                window.location.replace('./members.html');
+                return;
+            }
+        } catch (error) {
+            console.error('Unable to load member profile:', error);
+            submissionError.textContent =
+                'Unable to load the selected member. Please return to Members and try again.';
+            submissionError.hidden = false;
             return;
         }
     }
 
     /* =====================================
-       POPULATE SELECTED SKILL
+       POPULATE SELECTED SKILL OR MEMBER
     ===================================== */
 
-    function populateSelectedSkill(): void {
+    function populateSelectedContext(): void {
+        if (selectedSkill) {
+            recipientName.textContent = selectedSkill.ownerName;
+            selectedSkillName.textContent = selectedSkill.skillName;
+            selectedSkillCategory.textContent = selectedSkill.category;
+            selectedSkillLevel.textContent = selectedSkill.skillLevel;
 
-        if (!selectedSkill) {
+            selectedSkillPanel.hidden = false;
 
-            selectedSkillPanel.hidden = true;
-
+            reason.value = selectedSkill.listingType === 'offer' ? 'learn' : 'teach';
+            subject.value = `Skill Swap: ${selectedSkill.skillName}`.slice(0, 100);
+            submitButton.textContent = '✦ Send Swap Request';
             return;
         }
 
-        recipientName.textContent =
-            selectedSkill.ownerName;
+        if (selectedMember) {
+            recipientName.textContent = selectedMember.fullName;
+            selectedSkillName.textContent = 'General Skillzville Connection';
+            selectedSkillCategory.textContent = 'Peer Networking';
+            selectedSkillLevel.textContent = 'All Levels';
 
-        selectedSkillName.textContent =
-            selectedSkill.skillName;
+            selectedSkillPanel.hidden = false;
 
-        selectedSkillCategory.textContent =
-            selectedSkill.category;
+            reason.value = 'exchange';
+            subject.value = `Skillzville Connection with ${selectedMember.fullName}`.slice(0, 100);
+            submitButton.textContent = `✦ Send Message to ${selectedMember.fullName}`;
+            return;
+        }
 
-        selectedSkillLevel.textContent =
-            selectedSkill.skillLevel;
-
-        selectedSkillPanel.hidden = false;
-
-        // Determine the appropriate connection reason.
-        reason.value =
-            selectedSkill.listingType === 'offer'
-                ? 'learn'
-                : 'teach';
-
-        // Automatically populate the subject.
-        subject.value =
-            `Skill Swap: ${selectedSkill.skillName}`
-                .slice(0, 100);
-
-        submitButton.textContent =
-            '✦ Send Swap Request';
+        selectedSkillPanel.hidden = true;
     }
 
-    populateSelectedSkill();
+    populateSelectedContext();
 
     /* =====================================
        LIVE CHARACTER COUNTER
@@ -474,7 +470,7 @@ async function initContactPage(): Promise<void> {
         email.value = currentUser.email;
 
         // Preserve selected skill information.
-        populateSelectedSkill();
+        populateSelectedContext();
 
         clearAllErrors();
 
@@ -528,21 +524,11 @@ async function initContactPage(): Promise<void> {
         submitButton.textContent =
             'Processing Request...';
 
-        try {
-
-            /* =============================
-               PROCESS SELECTED SKILL SWAP
-            ============================== */
-
+try {
             if (selectedSkill) {
-
-                // Verify that the skill is still available.
-                const latestSkills =
-                    await skillDataService.getAllSkills();
-
+                const latestSkills = await skillDataService.getAllSkills();
                 const latestSkill = latestSkills.find(
-                    skill =>
-                        skill.skillId === selectedSkill?.skillId
+                    skill => skill.skillId === selectedSkill?.skillId
                 );
 
                 if (
@@ -550,53 +536,75 @@ async function initContactPage(): Promise<void> {
                     latestSkill.ownerId === currentUser.userId ||
                     latestSkill.status !== 'available'
                 ) {
-
-                    throw new Error(
-                        'This skill is no longer available for swapping.'
-                    );
+                    throw new Error('This skill is no longer available for swapping.');
                 }
 
-                // Update the existing shared skill status.
-                const updatedSkill =
-                    await skillDataService.updateSkill(
-                        latestSkill.skillId,
-                        {
-                            status: 'pending'
-                        }
-                    );
+                const updatedSkill = await skillDataService.updateSkill(latestSkill.skillId, {
+                    status: 'pending',
+                    requestedByUserId: currentUser.userId,
+                    requestedByName: currentUser.fullName,
+                    requestedByEmail: currentUser.email
+                });
 
                 if (!updatedSkill) {
+                    throw new Error('Unable to update the skill status.');
+                }
 
-                    throw new Error(
-                        'Unable to update the skill status.'
-                    );
+                await fetch('/api/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        senderId: currentUser.userId,
+                        senderName: currentUser.fullName,
+                        senderEmail: currentUser.email,
+                        recipientId: latestSkill.ownerId,
+                        recipientName: latestSkill.ownerName,
+                        skillId: latestSkill.skillId,
+                        skillName: latestSkill.skillName,
+                        reason: contactData.reason,
+                        subject: contactData.subject,
+                        body: contactData.message
+                    })
+                });
+
+                const toastMessage = `Swap request sent to ${latestSkill.ownerName} for "${latestSkill.skillName}"!`;
+                window.location.href = `./browse.html?swapSent=${encodeURIComponent(toastMessage)}`;
+                return;
+            }
+
+            if (selectedMember) {
+                const messageResponse = await fetch('/api/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        senderId: currentUser.userId,
+                        senderName: currentUser.fullName,
+                        senderEmail: currentUser.email,
+                        recipientId: selectedMember.userId,
+                        recipientName: selectedMember.fullName,
+                        skillId: null,
+                        skillName: null,
+                        reason: contactData.reason,
+                        subject: contactData.subject,
+                        body: contactData.message
+                    })
+                });
+
+                if (!messageResponse.ok) {
+                    throw new Error('Unable to send your message. Please try again.');
                 }
 
                 resetForm();
-
                 requestCompleted = true;
-
                 successMessage.textContent =
-                    `Your swap request for "${latestSkill.skillName}" ` +
-                    `with ${latestSkill.ownerName} was simulated successfully! ` +
-                    'The skill status is now pending. ' +
-                    'No actual message or email was sent.';
-
+                    `Your message to ${selectedMember.fullName} has been sent and saved to their Skillzville inbox!`;
             } else {
-
-                /* =========================
-                   GENERAL CONTACT REQUEST
-                ========================== */
-
                 resetForm();
-
                 successMessage.textContent =
-                    'Your connection request was simulated successfully! ' +
-                    'No actual message or email was sent.';
+                    'Your connection request was simulated successfully!';
             }
 
             successMessage.hidden = false;
-
             successMessage.scrollIntoView({
                 behavior: 'smooth',
                 block: 'center'

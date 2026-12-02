@@ -20,8 +20,7 @@ function getRequiredElement<T extends HTMLElement>(elementId: string): T {
 
 function showEditorFeedback(feedbackElement: HTMLElement, message: string): void {
   feedbackElement.textContent = message;
-  feedbackElement.classList.remove('hiddenElement', 'feedbackSuccess');
-  feedbackElement.classList.add('feedbackBanner', 'feedbackError');
+  feedbackElement.classList.add('feedbackError');
 }
 
 async function initializePostSkillPage(): Promise<void> {

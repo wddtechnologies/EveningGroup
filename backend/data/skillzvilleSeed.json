@@ -22,7 +22,10 @@
       "email": "louise.rennick@triosstudent.com",
       "password": "password123",
       "bio": "Instructor and mentor happy to trade code architecture reviews for acoustic guitar lessons.",
-      "joinedDate": "2026-11-03"
+      "joinedDate": "2026-11-03",
+      "savedSkillIds": [
+        "skill-210"
+      ]
     },
     {
       "userId": "user-104",
@@ -76,8 +79,11 @@
       "skillLevel": "Intermediate",
       "estimatedHours": 1,
       "description": "Stuck on broken mobile layouts? Let's pair-program and clean up your responsive breakpoints.",
-      "status": "available",
-      "createdDate": "2026-11-28"
+      "status": "pending",
+      "createdDate": "2026-11-28",
+      "requestedByUserId": "user-101",
+      "requestedByName": "Stephanie Otteson",
+      "requestedByEmail": "stephanie.otteson@triosstudent.com"
     },
     {
       "skillId": "skill-204",
@@ -92,7 +98,10 @@
       "estimatedHours": 1,
       "description": "Looking for a patient conversation partner for 30-minute weekly travel vocabulary practice.",
       "status": "available",
-      "createdDate": "2026-11-29"
+      "createdDate": "2026-11-29",
+      "requestedByUserId": null,
+      "requestedByName": null,
+      "requestedByEmail": null
     },
     {
       "skillId": "skill-205",
@@ -106,7 +115,7 @@
       "skillLevel": "Advanced",
       "estimatedHours": 2,
       "description": "Learn clean module separation, strict typing, and conflict-free team pull requests.",
-      "status": "available",
+      "status": "pending",
       "createdDate": "2026-11-29"
     },
     {
@@ -121,8 +130,11 @@
       "skillLevel": "Beginner",
       "estimatedHours": 1,
       "description": "Looking for simple 45-minute batch cooking recipes for busy workweeks.",
-      "status": "available",
-      "createdDate": "2026-11-29"
+      "status": "pending",
+      "createdDate": "2026-11-29",
+      "requestedByUserId": "user-101",
+      "requestedByName": "Stephanie Otteson",
+      "requestedByEmail": "stephanie.otteson@triosstudent.com"
     },
     {
       "skillId": "skill-207",
@@ -136,8 +148,11 @@
       "skillLevel": "Advanced",
       "estimatedHours": 2,
       "description": "I can teach you how to remove background hum, balance vocal levels, and export crisp WAV/MP3 files.",
-      "status": "available",
-      "createdDate": "2026-11-29"
+      "status": "pending",
+      "createdDate": "2026-11-29",
+      "requestedByUserId": "user-101",
+      "requestedByName": "Stephanie Otteson",
+      "requestedByEmail": "stephanie.otteson@triosstudent.com"
     },
     {
       "skillId": "skill-208",
@@ -152,7 +167,10 @@
       "estimatedHours": 2,
       "description": "Looking for someone to audit my portfolio meta tags, headings, and keyword strategy.",
       "status": "available",
-      "createdDate": "2026-11-30"
+      "createdDate": "2026-11-30",
+      "requestedByUserId": null,
+      "requestedByName": null,
+      "requestedByEmail": null
     },
     {
       "skillId": "skill-209",
@@ -166,8 +184,11 @@
       "skillLevel": "Advanced",
       "estimatedHours": 1,
       "description": "Actionable checklist to improve conversion rates and search visibility for local service sites.",
-      "status": "available",
-      "createdDate": "2026-11-30"
+      "status": "pending",
+      "createdDate": "2026-11-30",
+      "requestedByUserId": "user-103",
+      "requestedByName": "Louise Rennick",
+      "requestedByEmail": "louise.rennick@triosstudent.com"
     },
     {
       "skillId": "skill-210",
@@ -182,7 +203,26 @@
       "estimatedHours": 1,
       "description": "Turn messy lecture notes into structured study guides and clean project README documentation.",
       "status": "available",
-      "createdDate": "2026-11-30"
+      "createdDate": "2026-11-30",
+      "requestedByUserId": null,
+      "requestedByName": null,
+      "requestedByEmail": null
+    }
+  ],
+  "messages": [
+    {
+      "messageId": "msg-1796249795876",
+      "senderId": "user-101",
+      "senderName": "Stephanie Otteson",
+      "senderEmail": "stephanie.otteson@triosstudent.com",
+      "recipientId": "user-102",
+      "recipientName": "Sheilamae Dalisayduremdes",
+      "skillId": "skill-203",
+      "skillName": "CSS Grid & Flexbox",
+      "reason": "learn",
+      "subject": "Skill Swap: CSS Grid & Flexbox",
+      "body": "swap request please",
+      "sentDate": "2026-12-02"
     }
   ]
 }
