@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Connect | Skillzville</title>
+
+    <!-- Team's shared stylesheet -->
+    <link rel="stylesheet"
+          href="./styles/skillzvilleMain.css">
+
+    <!-- Student 2 - Contact Form styling -->
+    <link rel="stylesheet"
+          href="./styles/contactForm.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header class="topNavbar">
+
+        <a href="./index.html" class="brandLogo">
+            Skillz<span class="brandAccent">ville</span>
+        </a>
+
+        <nav class="navLinksGroup">
+
+            <a href="./index.html" class="navLink">
+                Home
+            </a>
+
+            <a href="./browse.html" class="navLink">
+                Browse Skills
+            </a>
+
+            <a href="./postSkill.html" class="navLink">
+                Post a Skill
+            </a>
+
+            <a href="./dashboard.html" class="navLink">
+                My Dashboard
+            </a>
+
+            <a href="./contact.html"
+               class="navLink navLinkActive"
+               aria-current="page">
+                Connect
+            </a>
+
+            <span id="navUserBadge"
+                  class="userStatusPill hiddenElement">
+            </span>
+
+            <button id="navLogoutButton"
+                    type="button"
+                    class="outlineDangerButton hiddenElement">
+                Log Out
+            </button>
+
+        </nav>
+
+    </header>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="pageContainer contactPage">
+
+        <section class="contactCard">
+
+            <!-- =================================
+                 HERO SECTION
+            ================================== -->
+
+            <div class="contactHero">
+
+                <div class="contactEyebrow">
+                    ✦ SKILLZVILLE | BUILD YOUR NETWORK
+                </div>
+
+                <h1>Make Meaningful Connections.</h1>
+
+                <p>
+                    Great skills begin with a conversation.
+                    Share your knowledge, discover new opportunities
+                    and grow together.
+                </p>
+
+                <div class="contactHeroTags">
+
+                    <span>🎓 Share Knowledge</span>
+
+                    <span>🚀 Learn Something New</span>
+
+                    <span>🤝 Build Connections</span>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 SUCCESS MESSAGE
+            ================================== -->
+
+            <div id="successMessage"
+                 class="contactSuccess"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <!-- =================================
+                 CONTACT FORM
+            ================================== -->
+
+            <form id="contactForm" novalidate>
+
+                <!-- =============================
+                     SELECTED SKILL AND RECIPIENT
+                ============================== -->
+
+                <section id="selectedSkillPanel"
+                         class="selectedSkillPanel"
+                         aria-labelledby="selectedSkillHeading"
+                         hidden>
+
+                    <div class="selectedSkillEyebrow">
+                        ✦ YOUR SKILL SWAP
+                    </div>
+
+                    <h2 id="selectedSkillHeading">
+                        Your Learning Connection
+                    </h2>
+
+                    <div class="selectedSkillGrid">
+
+                        <!-- RECIPIENT -->
+
+                        <div class="selectedSkillDetail">
+
+                            <span>Connecting With</span>
+
+                            <strong id="recipientName">
+                            </strong>
+
+                        </div>
+
+                        <!-- SELECTED SKILL -->
+
+                        <div class="selectedSkillDetail">
+
+                            <span>Selected Skill</span>
+
+                            <strong id="selectedSkillName">
+                            </strong>
+
+                        </div>
+
+                        <!-- CATEGORY -->
+
+                        <div class="selectedSkillDetail">
+
+                            <span>Category</span>
+
+                            <strong id="selectedSkillCategory">
+                            </strong>
+
+                        </div>
+
+                        <!-- SKILL LEVEL -->
+
+                        <div class="selectedSkillDetail">
+
+                            <span>Skill Level</span>
+
+                            <strong id="selectedSkillLevel">
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <p class="selectedSkillNote">
+                        Start a conversation and explore how you
+                        can share knowledge together.
+                    </p>
+
+                </section>
+
+                <!-- =============================
+                     SUBMISSION ERROR
+                ============================== -->
+
+                <div id="submissionError"
+                     class="contactSubmissionError"
+                     role="alert"
+                     hidden>
+                </div>
+
+                <!-- =============================
+                     SECTION 1: PERSONAL INFORMATION
+                ============================== -->
+
+                <section class="contactSection">
+
+                    <h2 class="contactSectionTitle">
+                        01. Introduce Yourself
+                    </h2>
+
+                    <p class="contactSectionDescription">
+                        Your information is automatically
+                        populated from your Skillzville profile.
+                    </p>
+
+                    <div class="contactGrid">
+
+                        <!-- FULL NAME -->
+
+                        <div class="contactField">
+
+                            <label for="fullName">
+
+                                Full Name
+
+                                <span class="requiredMark">
+                                    *
+                                </span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="fullName"
+                                   name="fullName"
+                                   class="contactInput"
+                                   autocomplete="name"
+                                   aria-describedby="fullNameError"
+                                   readonly
+                                   required>
+
+                            <span id="fullNameError"
+                                  class="contactError">
+                            </span>
+
+                        </div>
+
+                        <!-- EMAIL ADDRESS -->
+
+                        <div class="contactField">
+
+                            <label for="email">
+
+                                Email Address
+
+                                <span class="requiredMark">
+                                    *
+                                </span>
+
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   class="contactInput"
+                                   autocomplete="email"
+                                   aria-describedby="emailError"
+                                   readonly
+                                   required>
+
+                            <span id="emailError"
+                                  class="contactError">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- =============================
+                     SECTION 2: CONNECTION DETAILS
+                ============================== -->
+
+                <section class="contactSection">
+
+                    <h2 class="contactSectionTitle">
+                        02. Let's Connect
+                    </h2>
+
+                    <p class="contactSectionDescription">
+                        Tell us what kind of learning connection
+                        you would like to make.
+                    </p>
+
+                    <div class="contactGrid">
+
+                        <!-- CONNECTION REASON -->
+
+                        <div class="contactField contactFullWidth">
+
+                            <label for="reason">
+
+                                Connection Reason
+
+                                <span class="requiredMark">
+                                    *
+                                </span>
+
+                            </label>
+
+                            <select id="reason"
+                                    name="reason"
+                                    class="contactInput"
+                                    aria-describedby="reasonError"
+                                    required>
+
+                                <option value="">
+                                    Select your connection reason
+                                </option>
+
+                                <option value="teach">
+                                    I would like to teach a skill
+                                </option>
+
+                                <option value="learn">
+                                    I would like to learn a skill
+                                </option>
+
+                                <option value="exchange">
+                                    I would like to exchange skills
+                                </option>
+
+                            </select>
+
+                            <span id="reasonError"
+                                  class="contactError">
+                            </span>
+
+                        </div>
+
+                        <!-- SUBJECT -->
+
+                        <div class="contactField contactFullWidth">
+
+                            <label for="subject">
+
+                                Subject
+
+                                <span class="requiredMark">
+                                    *
+                                </span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="subject"
+                                   name="subject"
+                                   class="contactInput"
+                                   placeholder="e.g. Let's exchange web development skills"
+                                   minlength="5"
+                                   maxlength="100"
+                                   aria-describedby="subjectError"
+                                   required>
+
+                            <span id="subjectError"
+                                  class="contactError">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- =============================
+                     SECTION 3: PERSONAL MESSAGE
+                ============================== -->
+
+                <section class="contactSection">
+
+                    <h2 class="contactSectionTitle">
+                        03. Start a Conversation
+                    </h2>
+
+                    <p class="contactSectionDescription">
+                        Introduce yourself, describe your interests
+                        and share your learning goals.
+                    </p>
+
+                    <div class="contactField">
+
+                        <label for="message">
+
+                            Personal Message
+
+                            <span class="requiredMark">
+                                *
+                            </span>
+
+                        </label>
+
+                        <textarea id="message"
+                                  name="message"
+                                  class="contactTextarea"
+                                  placeholder="Hello! I would love to connect and exchange knowledge..."
+                                  minlength="10"
+                                  maxlength="500"
+                                  rows="7"
+                                  aria-describedby="messageError characterCounter"
+                                  required></textarea>
+
+                        <!-- LIVE CHARACTER COUNTER -->
+
+                        <div id="characterCounter"
+                             class="contactCounter">
+
+                            0 / 500 characters
+
+                        </div>
+
+                        <span id="messageError"
+                              class="contactError">
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <!-- =============================
+                     SECTION 4: AGREEMENT
+                ============================== -->
+
+                <section class="contactSection">
+
+                    <h2 class="contactSectionTitle">
+                        04. Connect Responsibly
+                    </h2>
+
+                    <div class="contactAgreement">
+
+                        <label for="agreement">
+
+                            <input type="checkbox"
+                                   id="agreement"
+                                   name="agreement"
+                                   aria-describedby="agreementError"
+                                   required>
+
+                            <span>
+                                I understand that this is a simulated
+                                connection request for educational
+                                purposes. No actual message or email
+                                will be sent.
+                            </span>
+
+                        </label>
+
+                        <span id="agreementError"
+                              class="contactError">
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <!-- =============================
+                     FORM ACTION BUTTONS
+                ============================== -->
+
+                <div class="contactActions">
+
+                    <!-- CANCEL -->
+
+                    <a href="./browse.html"
+                       class="contactCancelButton">
+
+                        Cancel
+
+                    </a>
+
+                    <!-- RESET -->
+
+                    <button type="button"
+                            id="resetContactButton"
+                            class="contactResetButton">
+
+                        Reset Form
+
+                    </button>
+
+                    <!-- SUBMIT -->
+
+                    <button type="submit"
+                            id="submitContactButton"
+                            class="contactSubmitButton">
+
+                        ✦ Send Connection Request
+
+                    </button>
+
+                </div>
+
+                <!-- =============================
+                     PRIVACY NOTICE
+                ============================== -->
+
+                <div class="contactPrivacy">
+
+                    🔒 Educational demonstration only.
+                    Please use fictional information and avoid
+                    sharing sensitive personal details.
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="contactFooter">
+
+        <p>
+            © 2026 Skillzville | Share. Learn. Connect.
+        </p>
+
+        <p>
+            Empowering learners through shared knowledge.
+        </p>
+
+    </footer>
+
+    <!-- =====================================
+         COMPILED TYPESCRIPT
+    ====================================== -->
+
+    <script type="module"
+            src="./dist/pages/contactPage.js">
+    </script>
+
+</body>
+
+</html>

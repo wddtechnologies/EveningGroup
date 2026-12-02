@@ -123,10 +123,12 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
         return;
       }
 
-      await skillDataService.updateSkill(skill.skillId, { status: 'pending' });
-      showBrowseToast(`Swap request sent to ${skill.ownerName} for "${skill.skillName}"!`);
-      await refreshSkillGrid();
-    });
+          const params = new URLSearchParams({
+            skillId: skill.skillId
+          });
+
+          window.location.href = `./contact.html?${params.toString()}`;
+              });
   }
 
   return cardArticle;
