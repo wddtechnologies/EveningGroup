@@ -29,6 +29,7 @@ export interface UserProfile {
   bio: string;
   joinedDate: string;
   savedSkillIds?: string[];
+  profilePhoto?: string;
 }
 
 export interface SkillItem {

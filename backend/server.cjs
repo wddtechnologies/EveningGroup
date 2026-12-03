@@ -318,6 +318,175 @@ http.createServer(async (req, res) => {
         return sendJson(res, 200, safeAuthenticatedUser);
       }
 
+      /* ========================================
+         ACCOUNT SETTINGS - STUDENT 2
+         PATCH /api/users/:userId
+      ======================================== */
+
+      const accountUpdateMatch =
+        pathname.match(/^\/api\/users\/([^/]+)$/);
+
+      if (req.method === 'PATCH' && accountUpdateMatch) {
+
+        const userId = accountUpdateMatch[1];
+        const body = await parseRequestBody(req);
+
+        // Find the existing user.
+        const userIndex = database.users.findIndex(
+          (user) => user.userId === userId
+        );
+
+        if (userIndex === -1) {
+          return sendJson(res, 404, {
+            message: 'User account was not found.'
+          });
+        }
+
+        const existingUser = database.users[userIndex];
+
+        // Read submitted account information.
+        const fullName = String(body.fullName ?? '').trim();
+        const email = String(body.email ?? '').trim().toLowerCase();
+        const bio = String(body.bio ?? '').trim();
+        const profilePhoto = String(body.profilePhoto ?? '');
+        const currentPassword = String(body.currentPassword ?? '');
+        const newPassword = String(body.newPassword ?? '');
+
+        /* ========================================
+           VERIFY ACCOUNT OWNERSHIP
+        ======================================== */
+
+        if (
+          !currentPassword ||
+          currentPassword !== existingUser.password
+        ) {
+          return sendJson(res, 401, {
+            message: 'Your current password is incorrect.'
+          });
+        }
+
+        /* ========================================
+           VALIDATE PERSONAL INFORMATION
+        ======================================== */
+
+        if (fullName.length < 2 || fullName.length > 80) {
+          return sendJson(res, 400, {
+            message: 'Full name must be between 2 and 80 characters.'
+          });
+        }
+
+        if (!isValidEmail(email)) {
+          return sendJson(res, 400, {
+            message: 'Please enter a valid email address.'
+          });
+        }
+
+        if (bio.length > 300) {
+          return sendJson(res, 400, {
+            message: 'Bio must be 300 characters or fewer.'
+          });
+        }
+
+        /* ========================================
+           CHECK DUPLICATE EMAIL
+        ======================================== */
+
+        const duplicateEmail = database.users.some(
+          (user) =>
+            user.userId !== userId &&
+            user.email.toLowerCase() === email
+        );
+
+        if (duplicateEmail) {
+          return sendJson(res, 409, {
+            message: 'This email address is already in use.'
+          });
+        }
+
+        /* ========================================
+           VALIDATE NEW PASSWORD
+        ======================================== */
+
+        if (
+          newPassword &&
+          (newPassword.length < 6 || newPassword.length > 100)
+        ) {
+          return sendJson(res, 400, {
+            message: 'New password must be between 6 and 100 characters.'
+          });
+        }
+
+        /* ========================================
+           VALIDATE PROFILE PHOTO
+        ======================================== */
+
+        if (profilePhoto) {
+
+          const validPhoto =
+            /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/
+              .test(profilePhoto);
+
+          if (!validPhoto) {
+            return sendJson(res, 400, {
+              message: 'Please upload a valid JPEG or PNG profile photo.'
+            });
+          }
+
+          if (profilePhoto.length > 500000) {
+            return sendJson(res, 400, {
+              message: 'Profile photo is too large.'
+            });
+          }
+        }
+
+        /* ========================================
+           UPDATE USER ACCOUNT
+        ======================================== */
+
+        const updatedUser = {
+          ...existingUser,
+          fullName,
+          email,
+          bio,
+          profilePhoto,
+          password: newPassword || existingUser.password
+        };
+
+        database.users[userIndex] = updatedUser;
+
+        /* ========================================
+           SYNCHRONIZE EXISTING SKILL LISTINGS
+        ======================================== */
+
+        database.skills.forEach((skill) => {
+
+          if (skill.ownerId === userId) {
+            skill.ownerName = fullName;
+            skill.ownerEmail = email;
+          }
+
+          if (skill.requestedByUserId === userId) {
+            skill.requestedByName = fullName;
+            skill.requestedByEmail = email;
+          }
+
+        });
+
+        /* ========================================
+           SAVE UPDATED DATABASE
+        ======================================== */
+
+        writeDatabase(database);
+
+        // Never return the password to the frontend.
+        const {
+          password: omittedPassword,
+          ...safeUpdatedUser
+        } = updatedUser;
+
+        return sendJson(res, 200, safeUpdatedUser);
+      }
+
       // GET /api/skills
       if (req.method === 'GET' && pathname === '/api/skills') {
         return sendJson(res, 200, database.skills);
@@ -509,10 +678,12 @@ http.createServer(async (req, res) => {
   const extension = path.extname(resolvedFilePath);
 
   const isAllowedPath =
-    resolvedFilePath.startsWith(frontendRoot + path.sep) &&
-    mimeTypes[extension] &&
-    (/^\/(index|browse|dashboard|postSkill|contact|members)\.html$/.test(requestedPath) ||
-    /^\/(dist|styles)\//.test(requestedPath));
+  resolvedFilePath.startsWith(frontendRoot + path.sep) &&
+  mimeTypes[extension] &&
+  (
+    /^\/(index|browse|dashboard|postSkill|contact|members|account)\.html$/.test(requestedPath) ||
+    /^\/(dist|styles)\//.test(requestedPath)
+  );
 
   if (!isAllowedPath) {
     res.writeHead(404).end('Not found');

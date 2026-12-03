@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <title>Account Settings | Skillzville</title>
+
+    <link rel="stylesheet"
+        href="./styles/skillzvilleMain.css">
+
+    <style>
+
+        /* ========================================
+           SKILLZVILLE - ACCOUNT SETTINGS
+           Student 2 - Forms and Validation
+        ======================================== */
+
+        .accountPhotoSection {
+            display: grid;
+            justify-items: center;
+            gap: 16px;
+            padding: 28px;
+            margin-bottom: 28px;
+            border: 1px solid #dbe5ed;
+            border-radius: 16px;
+            background: linear-gradient(
+                135deg,
+                #f8fafc,
+                #eef7f7
+            );
+        }
+
+        /* PROFILE AVATAR */
+
+        .accountAvatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(
+                135deg,
+                #142b45,
+                #0d9488
+            );
+            color: #ffffff;
+            font-size: 36px;
+            font-weight: 700;
+            border: 4px solid #ffffff;
+            box-shadow: 0 8px 24px rgba(15, 45, 65, 0.18);
+        }
+
+        .accountAvatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .accountAvatar [hidden] {
+            display: none;
+        }
+
+        /* PROFILE PHOTO ACTIONS */
+
+        .accountPhotoActions {
+            display: grid;
+            justify-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .accountPhotoActions input {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .accountPhotoActions .formLabel {
+            color: #142b45;
+        }
+
+        .accountPhotoActions input::file-selector-button {
+            padding: 10px 16px;
+            margin-right: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #142b45;
+            color: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .accountPhotoActions input::file-selector-button:hover {
+            background: #0d9488;
+        }
+
+        .accountPhotoActions .accountHelper {
+            color: #526477;
+            text-align: center;
+        }
+
+        /* HELPER TEXT */
+
+        .accountHelper {
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 6px 0 0;
+            opacity: 0.9;
+        }
+
+        /* BIO CHARACTER COUNTER */
+
+        .accountCounter {
+            text-align: right;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        /* FORM FEEDBACK */
+
+        .accountFeedback:empty {
+            display: none;
+        }
+
+        .accountFeedback {
+            padding: 14px 16px;
+            margin: 16px 0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .accountFeedback.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .accountFeedback.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* SECURITY INFORMATION */
+
+        .accountSecurityNotice {
+            padding: 16px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0d9488;
+            border-radius: 8px;
+            background: #ecfdf5;
+            color: #115e59;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* DISABLED BUTTONS */
+
+        #saveAccountButton:disabled,
+        #removePhotoButton:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* SIDEBAR DIVIDER */
+
+        .accountSidebarFooter {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+
+            .accountPhotoSection {
+                padding: 18px;
+            }
+
+            .accountAvatar {
+                width: 100px;
+                height: 100px;
+                font-size: 30px;
+            }
+
+            .accountPhotoActions input {
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="editorPage">
+
+    <!-- ========================================
+         NAVIGATION
+    ======================================== -->
+
+    <header class="topNavbar">
+
+        <a href="./index.html" class="brandLogo">
+
+            <span class="brandMark" aria-hidden="true">
+
+                <svg width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M7 10l5-5 5 5" />
+
+                    <path d="M12 5v9" />
+
+                    <path d="M17 14l-5 5-5-5" />
+
+                    <path d="M12 19v-9" />
+
+                </svg>
+
+            </span>
+
+            <span class="brandWordmark">
+                Skillz<span class="brandAccent">ville</span>
+            </span>
+
+        </a>
+
+        <nav class="navLinksGroup">
+
+            <a href="./index.html"
+                class="navLink">
+                Home
+            </a>
+
+            <a href="./browse.html"
+                class="navLink">
+                Browse Skills
+            </a>
+
+            <a href="./postSkill.html"
+                class="navLink">
+                Post a Skill
+            </a>
+
+            <a href="./dashboard.html"
+                class="navLink">
+                My Dashboard
+            </a>
+
+            <a href="./members.html"
+                class="navLink">
+                Members
+            </a>
+
+            <a href="./account.html"
+                class="navLink navLinkActive"
+                aria-current="page">
+                Account
+            </a>
+
+            <span id="navUserBadge"
+                class="userStatusPill hiddenElement">
+            </span>
+
+            <button id="navLogoutButton"
+                type="button"
+                class="outlineDangerButton hiddenElement">
+                Log Out
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ========================================
+         MAIN CONTENT
+    ======================================== -->
+
+    <main class="pageContainer">
+
+        <a class="backLink" href="./dashboard.html">
+            ← Back to dashboard
+        </a>
+
+        <div class="editorLayout">
+
+
+            <!-- ========================================
+                 ACCOUNT SETTINGS FORM
+            ======================================== -->
+
+            <section class="authCard skillEditor">
+
+                <p class="eyebrow">
+                    YOUR PERSONAL SPACE
+                </p>
+
+                <h1 class="pageHeading">
+                    Account Settings
+                </h1>
+
+                <p class="editorIntro">
+                    Personalize your profile, manage your
+                    information and make meaningful connections
+                    within the Skillzville community.
+                </p>
+
+
+                <!-- FEEDBACK MESSAGE -->
+
+                <p id="accountFeedback"
+                    class="accountFeedback"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+
+                <form id="accountForm">
+
+
+                    <!-- ========================================
+                         SECTION 01 - PROFILE PHOTO
+                    ======================================== -->
+
+                    <h2 class="formSectionTitle">
+                        01 · Profile photo
+                    </h2>
+
+                    <div class="accountPhotoSection">
+
+                        <!-- CIRCULAR PHOTO PREVIEW -->
+
+                        <div class="accountAvatar">
+
+                            <img id="profilePhotoPreview"
+                                alt="Your profile photo"
+                                hidden>
+
+                            <span id="profileInitials"
+                                aria-label="Profile initials">
+                                SV
+                            </span>
+
+                        </div>
+
+
+                        <!-- PHOTO UPLOAD AND REMOVE -->
+
+                        <div class="accountPhotoActions">
+
+                            <label class="formLabel"
+                                for="profilePhotoInput">
+                                Choose a profile photo
+                            </label>
+
+                            <input type="file"
+                                id="profilePhotoInput"
+                                name="profilePhoto"
+                                class="formInput"
+                                accept="image/*"
+                                aria-describedby="photoHelp">
+
+                            <button type="button"
+                                id="removePhotoButton"
+                                class="outlineDangerButton">
+                                Remove Photo
+                            </button>
+
+                            <p id="photoHelp"
+                                class="accountHelper">
+
+                                Choose an image to personalize
+                                your profile.
+
+                                Your photo will automatically
+                                be resized to 240 × 240 pixels.
+
+                                Maximum original file size: 10 MB.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         SECTION 02 - PERSONAL INFORMATION
+                    ======================================== -->
+
+                    <h2 class="formSectionTitle">
+                        02 · Personal information
+                    </h2>
+
+                    <div class="editorFields">
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="formGroup">
+
+                            <label class="formLabel"
+                                for="fullName">
+                                Full Name *
+                            </label>
+
+                            <input type="text"
+                                id="fullName"
+                                name="fullName"
+                                class="formInput"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                minlength="2"
+                                maxlength="80"
+                                required>
+
+                        </div>
+
+
+                        <!-- EMAIL ADDRESS -->
+
+                        <div class="formGroup">
+
+                            <label class="formLabel"
+                                for="email">
+                                Email Address *
+                            </label>
+
+                            <input type="email"
+                                id="email"
+                                name="email"
+                                class="formInput"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BIOGRAPHY -->
+
+                    <div class="formGroup">
+
+                        <label class="formLabel"
+                            for="bio">
+                            About Me
+                        </label>
+
+                        <textarea id="bio"
+                            name="bio"
+                            class="formTextarea"
+                            rows="5"
+                            maxlength="300"
+                            aria-describedby="bioCounter"
+                            placeholder="Tell the Skillzville community about yourself, your interests and the skills you love..."></textarea>
+
+                        <p id="bioCounter"
+                            class="accountCounter">
+                            0 / 300 characters
+                        </p>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         SECTION 03 - ACCOUNT SECURITY
+                    ======================================== -->
+
+                    <h2 class="formSectionTitle">
+                        03 · Account security
+                    </h2>
+
+                    <div class="accountSecurityNotice">
+
+                        <strong>Protect your account.</strong>
+
+                        Confirm your current password before
+                        saving changes to your personal information.
+
+                    </div>
+
+
+                    <!-- CURRENT PASSWORD -->
+
+                    <div class="formGroup">
+
+                        <label class="formLabel"
+                            for="currentPassword">
+                            Current Password *
+                        </label>
+
+                        <input type="password"
+                            id="currentPassword"
+                            name="currentPassword"
+                            class="formInput"
+                            autocomplete="current-password"
+                            aria-describedby="currentPasswordHelp"
+                            placeholder="Confirm your current password"
+                            required>
+
+                        <p id="currentPasswordHelp"
+                            class="accountHelper">
+                            Enter your existing password to
+                            verify your identity.
+                        </p>
+
+                    </div>
+
+
+                    <!-- NEW PASSWORD -->
+
+                    <div class="formGroup">
+
+                        <label class="formLabel"
+                            for="newPassword">
+                            New Password (Optional)
+                        </label>
+
+                        <input type="password"
+                            id="newPassword"
+                            name="newPassword"
+                            class="formInput"
+                            minlength="6"
+                            maxlength="100"
+                            autocomplete="new-password"
+                            aria-describedby="passwordHelp"
+                            placeholder="Enter a new password">
+
+                        <p id="passwordHelp"
+                            class="accountHelper">
+                            Minimum 6 characters.
+                            Leave blank to keep your current password.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         FORM ACTIONS
+                    ======================================== -->
+
+                    <div class="dashboardActions">
+
+                        <a class="secondaryButton"
+                            href="./dashboard.html">
+                            Cancel
+                        </a>
+
+                        <button type="submit"
+                            id="saveAccountButton"
+                            class="primaryButton">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ========================================
+                 ACCOUNT SETTINGS SIDEBAR
+            ======================================== -->
+
+            <aside class="editorTips">
+
+                <p class="eyebrow">
+                    BE YOURSELF
+                </p>
+
+                <h2>
+                    Great connections begin with a great profile.
+                </h2>
+
+                <p>
+                    Help the Skillzville community discover
+                    who you are, what inspires you and what
+                    makes you unique.
+                </p>
+
+                <hr>
+
+
+                <!-- PROFILE PHOTO TIP -->
+
+                <h3>
+                    Make it personal
+                </h3>
+
+                <p>
+                    Add a profile photo to give your account
+                    a personal touch and help other members
+                    recognize you.
+                </p>
+
+
+                <!-- BIO TIP -->
+
+                <h3>
+                    Tell your story
+                </h3>
+
+                <p>
+                    Share your interests, experience and the
+                    skills you are excited to teach or learn.
+                </p>
+
+
+                <!-- PERSONAL INFORMATION TIP -->
+
+                <h3>
+                    Stay connected
+                </h3>
+
+                <p>
+                    Keep your name and email address accurate
+                    and up to date so your profile reflects
+                    your current information.
+                </p>
+
+
+                <!-- SECURITY TIP -->
+
+                <h3>
+                    Protect your account
+                </h3>
+
+                <p>
+                    Choose a strong, unique password and
+                    never share your login credentials
+                    with other members.
+                </p>
+
+
+                <!-- SIDEBAR FOOTER -->
+
+                <div class="accountSidebarFooter">
+
+                    <p class="eyebrow">
+                        SHARE. LEARN. GROW.
+                    </p>
+
+                    <p>
+                        One community. Endless possibilities.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- ========================================
+         TYPESCRIPT COMPILED MODULE
+    ======================================== -->
+
+    <script type="module"
+        src="./dist/pages/accountPage.js">
+    </script>
+
+</body>
+
+</html>

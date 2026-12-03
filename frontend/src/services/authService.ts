@@ -76,7 +76,67 @@ export class AuthService {
       user: createdUser
     };
   }
+  /* ========================================
+     UPDATE ACCOUNT SETTINGS
+  ======================================== */
 
+  public async updateAccount(
+    updates: AccountUpdate
+  ): Promise<AuthResult> {
+
+    const currentUser = this.getCurrentUser();
+
+    if (!currentUser) {
+      return {
+        success: false,
+        message: 'Please sign in to update your account.'
+      };
+    }
+
+    try {
+      const response = await fetch(
+        `${this.apiBaseUrl}/users/${encodeURIComponent(currentUser.userId)}`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(updates)
+        }
+      );
+
+      if (!response.ok) {
+
+        const errorBody = await response.json().catch(() => ({}));
+
+        return {
+          success: false,
+          message: errorBody.message || 'Unable to update account.'
+        };
+      }
+
+      const updatedUser = await response.json() as UserProfile;
+
+      localStorage.setItem(
+        CURRENT_USER_STORAGE_KEY,
+        JSON.stringify(updatedUser)
+      );
+
+      return {
+        success: true,
+        message: 'Your account settings have been updated successfully!',
+        user: updatedUser
+      };
+
+    } catch {
+
+      return {
+        success: false,
+        message: 'Unable to connect to the server. Please try again.'
+      };
+
+    }
+  }
   public getCurrentUser(): UserProfile | null {
     const currentUserJson = localStorage.getItem(CURRENT_USER_STORAGE_KEY);
     return currentUserJson ? (JSON.parse(currentUserJson) as UserProfile) : null;
@@ -85,4 +145,12 @@ export class AuthService {
   public logoutUser(): void {
     localStorage.removeItem(CURRENT_USER_STORAGE_KEY);
   }
+}
+export interface AccountUpdate {
+  fullName: string;
+  email: string;
+  bio: string;
+  profilePhoto: string;
+  currentPassword: string;
+  newPassword?: string;
 }
